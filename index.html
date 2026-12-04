@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Tiwari — Web Developer, Video Editor &amp; Technical SEO</title>
+  <meta name="description" content="Explore websites, web apps, video production, and technical SEO work by Ayush Tiwari. View live projects or get in touch." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ayush Tiwari — Web Developer, Video Editor &amp; Technical SEO" />
+  <meta property="og:description" content="Explore websites, web apps, video production, and technical SEO work by Ayush Tiwari." />
+  <meta property="og:image" content="images/projects/bhumi-watch.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='10' fill='%231F2A24'/%3E%3Cpath d='M18 5L27 10.5V21.5L18 31L9 21.5V10.5L18 5Z' stroke='%23FFFFFF' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M13.5 14.5L18 19L22.5 14.5' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='10.5' r='2' fill='%23DDF247'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Josefin Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <!-- Pinned Vendor & Application Scripts (Deferred) -->
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/projects-data.js"></script>
+  <script defer src="assets/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Ayush Tiwari",
+        "jobTitle": "Web Developer, Video Editor & Technical SEO Specialist",
+        "url": "https://ayush-tiwari-flax.vercel.app"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Ayush Tiwari Portfolio",
+        "url": "https://ayush-tiwari-flax.vercel.app"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-canvas text-ink selection:bg-limevolt selection:text-ink">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-limevolt focus:text-ink focus:font-bold focus:text-sm focus:shadow-lg">
+    Skip to content
+  </a>
+
+  <!-- Custom Signature Lime Dot Cursor -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       FIXED MORPHING NAVIGATION BAR
+  ========================================================== -->
+  <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 py-5 sm:py-6">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-3 items-center">
+      <!-- Left Nav Links (empty spacer on mobile so center emblem stays centered) -->
+      <div>
+        <nav class="hidden md:flex items-center gap-7 text-xs font-bold tracking-wider uppercase" aria-label="Primary navigation" id="nav-links-left">
+          <a href="#work" class="nav-link text-white hover:text-limevolt transition-colors duration-300">Work</a>
+          <a href="#services" class="nav-link text-white hover:text-limevolt transition-colors duration-300">Services</a>
+          <a href="#about" class="nav-link text-white hover:text-limevolt transition-colors duration-300">About</a>
+          <a href="#contact" class="nav-link text-white hover:text-limevolt transition-colors duration-300">Contact</a>
+        </nav>
+      </div>
+
+      <!-- Center Morphing Brand Emblem / Wordmark -->
+      <a href="#main-content" class="relative flex items-center justify-center justify-self-center h-9 group" aria-label="Back to top">
+        <!-- Geometric Emblem (Visible over Hero) -->
+        <div id="nav-logo-icon" class="flex items-center justify-center transition-all duration-300">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+            <path d="M18 3L29 9.5V22.5L18 33L7 22.5V9.5L18 3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M13 14L18 19L23 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="10" r="2" fill="#DDF247"/>
+          </svg>
+        </div>
+        <!-- Bold Wordmark (Revealed cleanly on Scroll) -->
+        <span id="nav-logo-text" class="absolute opacity-0 translate-y-2 pointer-events-none text-ink font-bold tracking-tight text-2xl transition-all duration-300 whitespace-nowrap">
+          AYUSH TIWARI
+        </span>
+      </a>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-3 justify-self-end">
+        <button id="open-estimator-btn" type="button" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-limevolt hover:bg-limevolt-hover text-ink font-bold text-xs tracking-wider uppercase transition-all duration-300 shadow-sm">
+          <span>Start a Project</span>
+        </button>
+        <button id="menu-toggle-btn" type="button" class="w-11 h-11 rounded-full bg-limevolt hover:bg-limevolt-hover text-ink flex items-center justify-center transition-transform duration-300 shadow-sm" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" d="M5 9h14M5 15h14"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Clean Menu Drawer -->
+  <div id="mobile-drawer" inert aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation" class="fixed inset-0 z-40 bg-sage-deep/95 backdrop-blur-xl text-white flex flex-col justify-between p-8 sm:p-14 overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="pt-16 flex flex-col gap-5 sm:gap-7 max-w-2xl">
+      <span class="text-xs font-bold uppercase tracking-widest text-limevolt">Navigation</span>
+      <a href="#main-content" class="drawer-link text-4xl sm:text-6xl font-bold tracking-tight hover:text-limevolt transition-colors">Home</a>
+      <a href="#work" class="drawer-link text-4xl sm:text-6xl font-bold tracking-tight hover:text-limevolt transition-colors">Selected Work</a>
+      <a href="#services" class="drawer-link text-4xl sm:text-6xl font-bold tracking-tight hover:text-limevolt transition-colors">Services</a>
+      <a href="#about" class="drawer-link text-4xl sm:text-6xl font-bold tracking-tight hover:text-limevolt transition-colors">About</a>
+      <a href="#matcher" class="drawer-link text-4xl sm:text-6xl font-bold tracking-tight hover:text-limevolt transition-colors">Project Matcher</a>
+      <a href="#contact" class="drawer-link text-4xl sm:text-6xl font-bold tracking-tight hover:text-limevolt transition-colors">Contact</a>
+    </div>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/15 pt-6 mt-8 text-sm text-white/70">
+      <div>Web Dev • Video Editing • Videography • Technical SEO</div>
+      <div class="flex items-center gap-5 font-semibold text-white">
+        <a href="mailto:hello@ayushtiwari.studio" class="drawer-link hover:text-limevolt">hello@ayushtiwari.studio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT WRAPPER
+  ========================================================== -->
+  <main id="main-content" class="relative w-full">
+
+    <!-- =======================================================
+         SECTION 1: HERO CARD
+    ======================================================== -->
+    <section id="hero-wrapper" class="relative w-full min-h-[100svh] p-3 sm:p-5 flex items-center justify-center">
+      <div id="hero-card" class="relative w-full min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2.5rem)] rounded-[28px] sm:rounded-[38px] overflow-hidden bg-gradient-to-b from-[#788B66] via-[#687B57] to-[#46573B] flex flex-col justify-between shadow-xl transition-colors duration-700">
+
+        <!-- Subtle Ambient Radial Glow -->
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.12)_0%,rgba(0,0,0,0.12)_100%)]"></div>
+
+        <!-- Top spacer for fixed nav -->
+        <div class="h-16 sm:h-24 shrink-0"></div>
+
+        <!-- LAYERED CENTRAL HERO COMPOSITION -->
+        <div class="relative flex-1 flex flex-col items-center justify-end w-full px-4 overflow-hidden">
+
+          <!-- Layer 1 (Back): Decorative Oversized Display Wordmark -->
+          <div class="absolute top-[4%] sm:top-[6%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-10 px-2" aria-hidden="true">
+            <div id="hero-big-text" class="hero-wordmark font-bold text-white text-center uppercase tracking-tighter drop-shadow-sm whitespace-nowrap">
+              AYUSH
+            </div>
+          </div>
+
+          <!-- Layer 2 (Middle): Central Subject Portrait -->
+          <div id="hero-subject-wrap" class="relative z-20 mt-auto w-auto max-w-none flex items-end justify-center">
+            <!-- Hand-Drawn White Vector Doodles -->
+            <svg id="hero-doodle" class="animate-float-slow absolute -left-8 sm:-left-20 top-12 sm:top-16 w-20 sm:w-28 h-20 sm:h-28 text-white pointer-events-none z-30" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M22 68L48 76" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M36 42L56 58" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M62 24L70 48" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Subject Container -->
+            <div class="relative w-full flex items-end justify-center">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/subject.gif" />
+                <img
+                  id="hero-subject-img"
+                  src="images\projects\subject.gif"
+                  width="360"
+                  height="640"
+                  fetchpriority="high"
+                  decoding="async"
+                  alt="Portrait of Ayush Tiwari"
+                  class="h-[44svh] sm:h-[64svh] md:h-[76svh] max-h-[780px] w-auto object-contain object-bottom transition-transform duration-700"
+                />
+              </picture>
+            </div>
+
+            <!-- Foreground White Line-Art Framing Loop -->
+            <svg class="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 w-[112%] max-w-[520px] z-30 text-white/95" viewBox="0 0 460 110" fill="none" aria-hidden="true">
+              <path d="M40 72C12 52 28 18 76 26C125 34 155 78 230 78C305 78 338 30 390 28C434 26 446 58 412 80" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M185 92L205 78L185 64" stroke="#DDF247" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M275 92L255 78L275 64" stroke="#DDF247" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- HERO BOTTOM BAR (Normal flow on mobile to avoid covering portrait; pinned bottom on desktop) -->
+        <div class="relative md:absolute md:bottom-0 md:left-0 md:right-0 z-30 flex flex-col md:flex-row md:items-end justify-between gap-4 px-5 sm:px-9 pb-5 sm:pb-8 pt-4 md:bg-gradient-to-t md:from-black/25 md:to-transparent">
+          <!-- Identity H1 + Intro + Primary CTA -->
+          <div class="flex flex-col items-start gap-3">
+            <div class="text-white">
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">Ayush Tiwari</h1>
+              <p id="hero-intro-line" class="text-sm text-white/90 max-w-sm leading-snug mt-0.5">
+                I build responsive websites, shoot and edit video, and fix technical SEO.
+              </p>
+            </div>
+            <a id="hero-cta-link" href="#work" class="magnetic-btn group inline-flex items-center gap-4 pl-5 pr-2 py-2 rounded-full bg-white text-ink font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300">
+              <span id="hero-cta-label">Explore Web Work</span>
+              <span class="w-8 h-8 rounded-full bg-limevolt flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <!-- Mode Switcher -->
+          <div class="self-start md:self-auto inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white shadow-lg" role="group" aria-label="Highlight discipline">
+            <button type="button" data-mode="web" aria-pressed="true" class="mode-pill active px-3.5 py-2 rounded-full bg-limevolt text-ink text-xs font-bold transition-all duration-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3m-4-8l-2 10"/></svg>
+              <span>Web</span>
+            </button>
+            <button type="button" data-mode="video" aria-pressed="false" class="mode-pill px-3.5 py-2 rounded-full bg-transparent text-ink/70 hover:text-ink text-xs font-bold transition-all duration-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Film</span>
+            </button>
+            <button type="button" data-mode="seo" aria-pressed="false" class="mode-pill px-3.5 py-2 rounded-full bg-transparent text-ink/70 hover:text-ink text-xs font-bold transition-all duration-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              <span>SEO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 2: SELECTED WORK (Placed early for immediate proof)
+    ======================================================== -->
+    <section id="work" class="scroll-mt-24 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
+      <div class="flex flex-col items-center text-center gap-6 mb-10">
+        <div>
+          <h2 class="section-heading text-4xl sm:text-5xl font-bold tracking-tight text-ink">Selected Work</h2>
+          <p class="mt-3 text-sm sm:text-base text-ink/65 max-w-xl">
+            Live web projects, UI builds, and desktop Python scripts. Click any project for details and previews.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="work-filters" class="flex flex-wrap items-center justify-center gap-1.5 bg-white p-1.5 rounded-3xl sm:rounded-full shadow-sm border border-ink/10" role="group" aria-label="Filter projects by category">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-4 py-2.5 min-h-[44px] rounded-full bg-ink text-white text-xs font-bold transition-all">All (10)</button>
+          <button type="button" data-filter="web" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">Web &amp; Apps (8)</button>
+          <button type="button" data-filter="video" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">Video &amp; Film (0)</button>
+          <button type="button" data-filter="seo" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">SEO (0)</button>
+          <button type="button" data-filter="tools" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">Tools (2)</button>
+        </div>
+      </div>
+
+      <div id="portfolio-status" class="sr-only" role="status" aria-live="polite"></div>
+
+      <!-- Portfolio Grid (Static HTML rendered at build time; filtered dynamically via JS) -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- STATIC_PORTFOLIO_START -->
+
+        <a href="work/bhumi-watch/index.html" data-id="1" data-slug="bhumi-watch" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/bhumi-watch.webp" alt="Bhumi Watch interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Frontend &amp; TypeScript UI · Web App</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Bhumi Watch</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Global monitoring dashboard built with TypeScript for live energy maps, feeds, and multi-panel views.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">TypeScript · Web App</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/pis-mun-4/index.html" data-id="2" data-slug="pis-mun-4" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/pis-mun.webp" alt="PIS-MUN 4.0 interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Design &amp; Frontend Development · Event Website</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">PIS-MUN 4.0</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Conference website for Paramount International MUN featuring committee details, schedule, manual, and delegate flow.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">JavaScript · HTML</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/arkham-mun/index.html" data-id="3" data-slug="arkham-mun" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/arkham-mun.webp" alt="Arkham-MUN interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">UI Styling &amp; Frontend · Event Website</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Arkham-MUN</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Themed Model United Nations website with custom styling, committee sections, and schedule pages.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">CSS · HTML</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/cinemaze/index.html" data-id="4" data-slug="cinemaze" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/cinemaze.webp" alt="Cinemaze interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Frontend &amp; Python Logic · Web App</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Cinemaze</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Media discovery web application for browsing film catalogs, genres, and recommendations.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Python · JavaScript</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/code-quest/index.html" data-id="5" data-slug="code-quest" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/code-quest.webp" alt="Code Quest interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Design &amp; Static Build · Event Website</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Code Quest</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Hackathon and coding event site built with clean static HTML and high-contrast typography.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">HTML · CSS</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/music-app-ui/index.html" data-id="6" data-slug="music-app-ui" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/music-app-ui.webp" alt="Music App UI interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Interface Design &amp; Frontend · UI Concept</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Music App UI</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Concept music player interface exploring mood filtering, sidebar navigation, and playback controls.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">CSS · HTML</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/vikas-initiative/index.html" data-id="7" data-slug="vikas-initiative" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/paramount-school.webp" alt="VIKAS interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Frontend Design · Concept Website</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">VIKAS</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Sustainable Development Initiative site presenting global challenges, proposed solutions, and a 2030 timeline.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">HTML · CSS</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/social-app/index.html" data-id="8" data-slug="social-app" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+              <img src="images/projects/social-media.webp" alt="SocialApp interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Frontend UI &amp; Backend Routes · Web App Prototype</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">SocialApp</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Social app prototype featuring authentication screens, feeds, messaging, and notification routes.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Python · JavaScript</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/playlist-downloader/index.html" data-id="9" data-slug="playlist-downloader" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#2A3B31] to-[#17231E] p-6 flex flex-col justify-between text-white">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-white/75">Python Desktop Utility</span>
+              <p class="text-sm text-white/90 max-w-xs">Desktop Python utility for batch downloading permitted media playlists locally.</p>
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Tooling &amp; Packaging · Python Desktop Utility</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Playlist Downloader</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Desktop Python utility for batch downloading permitted media playlists locally.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Python · PyInstaller</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/stock-analyser/index.html" data-id="10" data-slug="stock-analyser" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#34453F] to-[#1F2A24] p-6 flex flex-col justify-between text-white">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-white/75">Data Script</span>
+              <p class="text-sm text-white/90 max-w-xs">Personal analysis script for comparing historical price movements and basic trend calculations.</p>
+            </div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Data &amp; Analysis · Data Script</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Stock Market Analyser</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Personal analysis script for comparing historical price movements and basic trend calculations.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Python · Data Analysis</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/vitals/index.html" data-id="11" data-slug="vitals" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#09090B]">
+            <img src="images/projects/vitals.png" alt="Vitals System Monitor interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Desktop Utility · Rust &amp; Tauri 2</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Vitals System Monitor</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Native Windows hardware monitor, process explorer, parallel disk analyser, and performance profiler with Apple Liquid Glass UI.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Rust · Tauri 2 · React</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="work/resume-studio/index.html" data-id="12" data-slug="resume-studio" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#1C1D21] to-[#0E0F12] p-6 flex flex-col justify-between text-white">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-white/75">Document &amp; AI Studio</span>
+            <p class="text-sm text-white/90 max-w-xs">Transparent ATS structural scoring, job description matching, and selectable-text PDF/DOCX resume studio.</p>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Web App · Full-Stack</div>
+              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">FolioStudio — Resume Studio</h3>
+              <p class="mt-2 text-sm text-ink/75 line-clamp-2">AI-assisted resume creator, deterministic ATS scorer, and before/after diff enhancer with genuine PDF &amp; DOCX export.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Next.js · FastAPI · TypeScript</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
+                View Details →
+              </span>
+            </div>
+          </div>
+        </a>
+        <!-- STATIC_PORTFOLIO_END -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 3: SERVICES (Unified without duplicate strips)
+    ======================================================== -->
+    <section id="services" class="scroll-mt-24 max-w-[1400px] mx-auto px-4 sm:px-8 py-12 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="section-heading text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+            What I work on
+          </h2>
+        </div>
+        <p class="text-ink/65 max-w-md text-base leading-relaxed">
+          One point of contact across web development, video shooting, editing, and technical SEO.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Service 1: Web Development -->
+        <article class="service-card group bg-white rounded-[24px] p-7 border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sage/15 text-sage-deep flex items-center justify-center group-hover:bg-limevolt transition-colors duration-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-ink">Web Development</h3>
+            <p class="mt-2.5 text-sm text-ink/70 leading-relaxed">
+              Websites and web apps from interface layout to live deployment.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink/55">Responsive UI &amp; code</span>
+            <a href="#work" class="font-bold text-ink hover:text-sage-dark transition-colors">See work →</a>
+          </div>
+        </article>
+
+        <!-- Service 2: Video Editing -->
+        <article class="service-card group bg-white rounded-[24px] p-7 border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sage/15 text-sage-deep flex items-center justify-center group-hover:bg-limevolt transition-colors duration-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-ink">Video Editing</h3>
+            <p class="mt-2.5 text-sm text-ink/70 leading-relaxed">
+              Pacing, color grading in DaVinci Resolve, audio mixing, and motion titles.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink/55">Edits, color &amp; audio</span>
+            <a href="#contact" class="font-bold text-ink hover:text-sage-dark transition-colors">Request reel →</a>
+          </div>
+        </article>
+
+        <!-- Service 3: Videography -->
+        <article class="service-card group bg-white rounded-[24px] p-7 border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sage/15 text-sage-deep flex items-center justify-center group-hover:bg-limevolt transition-colors duration-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-ink">Videography</h3>
+            <p class="mt-2.5 text-sm text-ink/70 leading-relaxed">
+              Camera production, lighting, and framing for brand clips and short-form video.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink/55">Shoots &amp; direction</span>
+            <a href="#contact" class="font-bold text-ink hover:text-sage-dark transition-colors">Discuss shoot →</a>
+          </div>
+        </article>
+
+        <!-- Service 4: Technical SEO -->
+        <article class="service-card group bg-white rounded-[24px] p-7 border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sage/15 text-sage-deep flex items-center justify-center group-hover:bg-limevolt transition-colors duration-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-ink">Technical SEO</h3>
+            <p class="mt-2.5 text-sm text-ink/70 leading-relaxed">
+              Site audits and fixes for page speed, indexing, schema, and URL structure.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink/55">Audits &amp; structure</span>
+            <a href="#contact" class="font-bold text-ink hover:text-sage-dark transition-colors">Ask for audit →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 4: ABOUT & APPROACH (Enhanced "How I work")
+    ======================================================== -->
+    <section id="about" class="scroll-mt-24 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="section-heading text-4xl sm:text-5xl font-bold tracking-tight text-ink">How I work</h2>
+        </div>
+        <p class="text-ink/70 max-w-md text-base leading-relaxed">
+          Direct collaboration from first brief to final ship, without agency handoffs.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="how-step-card group bg-white rounded-[28px] p-7 sm:p-8 border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-limevolt text-ink font-bold text-sm">01</span>
+              <svg class="w-6 h-6 text-sage-dark transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <h3 class="mt-6 text-2xl font-bold tracking-tight text-ink">Scope &amp; Plan</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink/75 leading-relaxed">
+              Agree on goals, deliverables, milestones, and what is out of scope before any build or shoot starts.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 text-xs font-bold text-ink/70">
+            Deliverable: Written brief &amp; timeline
+          </div>
+        </article>
+
+        <article class="how-step-card group bg-sage-deep text-white rounded-[28px] p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-limevolt text-ink font-bold text-sm">02</span>
+              <svg class="w-6 h-6 text-limevolt transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="mt-6 text-2xl font-bold tracking-tight text-white">Build or Edit</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-white/80 leading-relaxed">
+              Share live staging previews or rough video cuts early so structure, pacing, and direction stay aligned.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/15 text-xs font-bold text-limevolt">
+            Deliverable: Staging link or rough cut
+          </div>
+        </article>
+
+        <article class="how-step-card group bg-white rounded-[28px] p-7 sm:p-8 border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-limevolt text-ink font-bold text-sm">03</span>
+              <svg class="w-6 h-6 text-sage-dark transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="mt-6 text-2xl font-bold tracking-tight text-ink">Review &amp; Ship</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink/75 leading-relaxed">
+              Verify mobile layout, links, metadata, or final graded exports, then hand off clean files under your accounts.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 text-xs font-bold text-ink/70">
+            Deliverable: Live deploy or final master
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 5: OPTIONAL PROJECT MATCHER
+    ======================================================== -->
+    <section id="matcher" class="scroll-mt-24 relative z-20 max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="section-heading text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-tight">
+          Not sure what your project needs?
+        </h2>
+        <p class="mt-3 text-ink/65 text-base">
+          Choose your service, timeline, and goal to see a suggested scope.
+        </p>
+      </div>
+
+      <div class="mt-8 bg-white rounded-3xl md:rounded-full p-3 md:p-2 shadow-[0_14px_40px_rgba(23,35,30,0.06)] border border-ink/10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+          <div class="md:col-span-3 px-4 py-2 md:border-r border-ink/10">
+            <label for="match-service" class="block text-[11px] font-bold uppercase tracking-wider text-ink/70 mb-0.5">Service</label>
+            <select id="match-service" class="w-full min-h-[44px] bg-transparent text-base md:text-sm font-bold text-ink cursor-pointer rounded-lg">
+              <option value="fullstack">Web Dev + SEO</option>
+              <option value="video">Video Shoot &amp; Edit</option>
+              <option value="editing">Editing Only (Footage Ready)</option>
+              <option value="seo">Technical SEO</option>
+              <option value="all">Website, Video &amp; SEO</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3 px-4 py-2 md:border-r border-ink/10">
+            <label for="match-timeline" class="block text-[11px] font-bold uppercase tracking-wider text-ink/70 mb-0.5">Timeline</label>
+            <select id="match-timeline" class="w-full min-h-[44px] bg-transparent text-base md:text-sm font-bold text-ink cursor-pointer rounded-lg">
+              <option value="sprint">2 to 3 Weeks</option>
+              <option value="month">1 to 2 Months</option>
+              <option value="retainer">Ongoing Retainer</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3 px-4 py-2">
+            <label for="match-goal" class="block text-[11px] font-bold uppercase tracking-wider text-ink/70 mb-0.5">Goal</label>
+            <select id="match-goal" class="w-full min-h-[44px] bg-transparent text-base md:text-sm font-bold text-ink cursor-pointer rounded-lg">
+              <option value="conversions">More Leads &amp; Inquiries</option>
+              <option value="brand">Cleaner Visual Presence</option>
+              <option value="traffic">Organic Search Traffic</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <button type="button" id="match-submit-btn" class="w-full min-h-[48px] py-3.5 px-6 rounded-2xl md:rounded-full bg-limevolt hover:bg-limevolt-hover text-ink font-bold text-sm flex items-center justify-center gap-3 transition-all duration-200 shadow-sm">
+              <span>See Suggested Scope</span>
+              <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center" aria-hidden="true">
+                <svg class="w-3.5 h-3.5 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Recommendation Output Card -->
+      <div id="match-result" role="region" aria-live="polite" aria-labelledby="match-result-title" class="hidden mt-6 bg-sage-deep text-white rounded-3xl p-6 sm:p-8 shadow-xl transition-all duration-300">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-limevolt text-ink text-xs font-bold uppercase tracking-wider mb-3">Suggested approach</span>
+            <h3 id="match-result-title" class="text-2xl sm:text-3xl font-bold tracking-tight"></h3>
+            <p id="match-result-desc" class="mt-2 text-white/85 text-sm sm:text-base max-w-2xl"></p>
+            <p id="match-result-tradeoff" class="hidden mt-2 text-xs sm:text-sm text-limevolt font-semibold max-w-2xl"></p>
+            <div id="match-result-tags" class="mt-4 flex flex-wrap gap-2"></div>
+          </div>
+          <div class="shrink-0 flex flex-col sm:flex-row gap-3">
+            <button type="button" id="match-reset-btn" class="px-5 py-3 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm text-center">
+              Reset
+            </button>
+            <a href="#contact" id="match-book-btn" class="px-6 py-3.5 min-h-[44px] rounded-full bg-limevolt hover:bg-limevolt-hover text-ink font-bold text-sm text-center">
+              Use in Inquiry →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 6: FAQ (Genuine process & handoff questions)
+    ======================================================== -->
+    <section id="faq" class="scroll-mt-24 max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <div class="mb-8">
+        <h2 class="section-heading text-3xl sm:text-4xl font-bold tracking-tight text-ink">Common questions</h2>
+        <p class="mt-2 text-sm sm:text-base text-ink/70">Practical details on scope, revisions, footage, and handoff.</p>
+      </div>
+      <div class="space-y-3">
+        <details class="group rounded-2xl bg-white border border-ink/10 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-ink">
+            <span>Do I need existing footage for video editing?</span>
+            <svg class="faq-chevron w-5 h-5 text-ink/70 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm sm:text-base text-ink/75 leading-relaxed">
+            For editing-only work, yes. Share raw clip duration, target format (vertical or landscape), and audio notes upfront. If filming is needed too, scope the shoot separately from post-production.
+          </p>
+        </details>
+        <details class="group rounded-2xl bg-white border border-ink/10 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-ink">
+            <span>How are revisions handled?</span>
+            <svg class="faq-chevron w-5 h-5 text-ink/70 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm sm:text-base text-ink/75 leading-relaxed">
+            Staging links for websites and rough cuts for videos are shared early so structure and pacing get agreed before final polish. Any extra rounds outside the agreed brief are quoted separately.
+          </p>
+        </details>
+        <details class="group rounded-2xl bg-white border border-ink/10 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-ink">
+            <span>What is included in a technical SEO review?</span>
+            <svg class="faq-chevron w-5 h-5 text-ink/70 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm sm:text-base text-ink/75 leading-relaxed">
+            Crawlability, indexing checks, Core Web Vitals fixes, heading hierarchy, metadata, and structured schema markup. Search rankings depend on competition and content over time, so specific ranking positions are never promised.
+          </p>
+        </details>
+        <details class="group rounded-2xl bg-white border border-ink/10 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-ink">
+            <span>What happens at website handoff?</span>
+            <svg class="faq-chevron w-5 h-5 text-ink/70 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm sm:text-base text-ink/75 leading-relaxed">
+            You receive the clean source files and deployment configuration under your own hosting and domain accounts, along with notes on how to update text or add pages.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 7: CONTACT & FOOTER CARD
+    ======================================================== -->
+    <section id="contact" class="scroll-mt-24 px-3 sm:px-5 pt-10 pb-6">
+      <div id="contact-card" class="max-w-[1440px] mx-auto rounded-[32px] sm:rounded-[42px] bg-ink text-white p-7 sm:p-14 lg:p-20 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5">
+            <h2 class="section-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.03]">
+              Let's work together.
+            </h2>
+            <p class="mt-5 text-white/75 text-base leading-relaxed">
+              Tell me what you are building, your timeline, and any links you can share.
+            </p>
+
+            <!-- Direct Copy Email Widget -->
+            <div class="mt-8 p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[11px] uppercase tracking-wider text-white/75 font-bold">Direct Email</div>
+                <a id="email-text" href="mailto:hello@ayushtiwari.studio" class="text-base sm:text-lg font-bold text-white hover:text-limevolt transition-colors break-all">hello@ayushtiwari.studio</a>
+              </div>
+              <button type="button" id="copy-email-btn" class="shrink-0 min-h-[44px] px-4 py-2 rounded-full bg-limevolt hover:bg-limevolt-hover text-ink text-xs font-bold">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Form -->
+          <div class="lg:col-span-7 bg-white/5 border border-white/10 rounded-[28px] p-6 sm:p-9">
+            <form id="contact-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="input-name" class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Your Name</label>
+                  <input id="input-name" name="name" type="text" autocomplete="name" required placeholder="Alex Morgan" class="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white text-base placeholder-white/55 focus:outline-none focus:border-limevolt transition-colors" />
+                </div>
+                <div>
+                  <label for="input-email" class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Email Address</label>
+                  <input id="input-email" name="email" type="email" autocomplete="email" required placeholder="alex@brand.com" class="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white text-base placeholder-white/55 focus:outline-none focus:border-limevolt transition-colors" />
+                </div>
+              </div>
+
+              <fieldset>
+                <legend class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2.5">What do you need?</legend>
+                <div class="flex flex-wrap gap-2">
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="service" value="Web Dev" class="peer sr-only" />
+                    <span class="inline-flex items-center min-h-[40px] px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white/90 peer-checked:bg-limevolt peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-limevolt transition-colors">Web Development</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="service" value="Video Editing" class="peer sr-only" />
+                    <span class="inline-flex items-center min-h-[40px] px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white/90 peer-checked:bg-limevolt peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-limevolt transition-colors">Video Editing</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="service" value="Videography" class="peer sr-only" />
+                    <span class="inline-flex items-center min-h-[40px] px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white/90 peer-checked:bg-limevolt peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-limevolt transition-colors">Videography</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="service" value="SEO" class="peer sr-only" />
+                    <span class="inline-flex items-center min-h-[40px] px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white/90 peer-checked:bg-limevolt peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-limevolt transition-colors">Technical SEO</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div>
+                <label for="input-message" class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Project Details</label>
+                <textarea id="input-message" name="message" rows="4" required placeholder="Tell me about your timeline, goals, or share any links..." class="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white text-base placeholder-white/55 focus:outline-none focus:border-limevolt transition-colors resize-none"></textarea>
+              </div>
+
+              <div id="contact-status" role="status" aria-live="polite" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+              <button id="contact-submit-btn" type="submit" class="w-full min-h-[48px] py-4 px-8 rounded-full bg-limevolt hover:bg-limevolt-hover text-ink font-bold text-sm uppercase tracking-wider transition-all duration-300 shadow-lg">
+                Send via Email App →
+              </button>
+              <p class="text-xs text-white/75 text-center">
+                No server form is connected yet. Submitting opens your email client with your message prefilled, or you can email
+                <a href="mailto:hello@ayushtiwari.studio" class="underline text-white hover:text-limevolt">hello@ayushtiwari.studio</a> directly.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Footer Strip -->
+        <div class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+          <div class="font-bold text-white text-lg tracking-tight">AYUSH TIWARI.</div>
+          <div>© 2026 Ayush Tiwari. All rights reserved.</div>
+          <div class="flex items-center gap-5 font-semibold text-white">
+            <a href="#main-content" class="hover:text-limevolt transition-colors">Back to Top ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FULL-PAGE PROJECT DETAIL DIALOG
+  ========================================================== -->
+  <div id="project-page" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="project-detail-title" class="fixed inset-0 z-[95] bg-canvas overflow-y-auto overscroll-contain" style="display:none;">
+    <div class="project-page-inner">
+      <!-- Sticky back bar -->
+      <div class="sticky top-0 z-30 bg-canvas/95 backdrop-blur-md border-b border-ink/5">
+        <div class="max-w-5xl mx-auto px-5 sm:px-10 py-4 flex items-center justify-between gap-3">
+          <button id="project-back-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-2 text-sm font-bold text-ink hover:text-sage-dark transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7-7-7 7 7 7"/></svg>
+            Back to Work
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="project-share-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white border border-ink/10 hover:bg-ink hover:text-white text-ink text-xs font-bold transition-colors">
+              Share Link
+            </button>
+            <a id="project-live-top" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-ink text-white hover:bg-limevolt hover:text-ink text-xs font-bold transition-colors">
+              Visit Live Site
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Editorial Header -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-10 pt-8 pb-6">
+        <div id="project-hero-img-wrap" class="pb-6 border-b border-ink/10">
+          <h1 id="project-detail-title" class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]"></h1>
+          <p id="project-detail-meta" class="mt-2 text-xs sm:text-sm font-semibold text-ink/70"></p>
+        </div>
+      </div>
+
+      <!-- Preview (Cover screenshot by default + opt-in live iframe) -->
+      <div id="project-preview-section" class="hidden max-w-5xl mx-auto px-5 sm:px-10 pb-10">
+        <div class="rounded-2xl bg-white p-3 sm:p-4 shadow-sm border border-ink/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="flex gap-1.5 shrink-0" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-ink/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-ink/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-ink/15"></span>
+              </div>
+              <div id="project-url-bar" class="flex-1 px-3 py-1.5 rounded-lg bg-canvas text-xs font-mono text-ink/70 truncate"></div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="project-load-iframe-btn" type="button" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-limevolt hover:bg-limevolt-hover text-ink text-xs font-bold transition-colors">
+                Load Live Preview
+              </button>
+              <a id="project-preview-open" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center px-3.5 py-1.5 rounded-full bg-canvas hover:bg-ink hover:text-white text-ink text-xs font-bold transition-colors">
+                Open ↗
+              </a>
+            </div>
+          </div>
+          <div class="relative rounded-xl overflow-hidden bg-canvas border border-ink/10">
+            <img id="project-preview-img" src="" alt="" width="960" height="600" class="w-full h-auto max-h-[540px] object-cover object-top block" />
+            <iframe id="project-iframe" src="about:blank" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer" class="hidden w-full h-[480px] sm:h-[560px] border-0"></iframe>
+          </div>
+          <p class="mt-2.5 px-1 text-xs text-ink/65">
+            Screenshot shown by default. Click "Load Live Preview" for interactive preview, or "Open ↗" if a site blocks embedding.
+          </p>
+        </div>
+      </div>
+
+      <!-- Offline / Desktop Notice (Shown when project has no live web URL) -->
+      <div id="project-no-preview-note" class="hidden max-w-5xl mx-auto px-5 sm:px-10 pb-6">
+        <div class="rounded-2xl bg-white px-5 py-4 border border-ink/10 text-sm text-ink/70">
+          Desktop / local utility — no live browser deployment for this project.
+        </div>
+      </div>
+
+      <!-- Project info -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-10 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <!-- Left: Overview & Highlights -->
+          <div class="lg:col-span-7 space-y-7">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-ink/60 mb-2.5">Overview</h2>
+              <p id="project-detail-desc" class="text-base sm:text-lg text-ink/80 leading-relaxed"></p>
+            </div>
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-ink/60 mb-3.5">What Was Built</h2>
+              <ul id="project-detail-highlights" class="space-y-2.5"></ul>
+            </div>
+          </div>
+
+          <!-- Right: Tech Stack & Live Link -->
+          <div class="lg:col-span-5">
+            <div class="rounded-[24px] bg-white p-6 sm:p-7 shadow-sm border border-ink/5 space-y-6">
+              <div>
+                <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-ink/60 mb-3.5">Tech Stack</h2>
+                <div id="project-detail-stack" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <a id="project-detail-live" href="#" target="_blank" rel="noopener noreferrer" class="hidden group items-center justify-between p-4 rounded-2xl bg-limevolt text-ink hover:bg-ink hover:text-white transition-all duration-300">
+                <span class="font-bold text-sm">Visit Live Site</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Project Navigation -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-10 pb-8">
+        <div class="flex items-center justify-between gap-4 pt-6 border-t border-ink/10">
+          <button id="project-prev-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white border border-ink/10 hover:bg-ink hover:text-white text-ink text-xs font-bold transition-colors">
+            ← <span id="project-prev-label">Previous</span>
+          </button>
+          <button id="project-next-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white border border-ink/10 hover:bg-ink hover:text-white text-ink text-xs font-bold transition-colors">
+            <span id="project-next-label">Next</span> →
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-10 pb-16">
+        <div class="rounded-[24px] bg-sage-deep p-8 sm:p-12 text-center text-white">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Need something similar?</h2>
+          <p class="mt-3 text-white/80 text-sm max-w-md mx-auto">I build websites, shoot videos, edit content, and fix technical SEO.</p>
+          <a id="project-contact-cta" href="#contact" class="inline-flex items-center gap-3 mt-6 px-6 py-3 rounded-full bg-limevolt text-ink font-bold text-sm hover:scale-105 transition-transform">
+            Start a Project
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM TOAST NOTIFICATION (Replaces alert())
+  ========================================================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[110] translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-full bg-ink text-white shadow-2xl border border-white/10">
+      <span class="w-2.5 h-2.5 rounded-full bg-limevolt"></span>
+      <span id="toast-message" class="text-sm font-semibold">Done!</span>
+    </div>
+  </div>
+
+</body>
+</html>

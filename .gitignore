@@ -1,0 +1,11 @@
+node_modules/
+projects/
+.DS_Store
+Thumbs.db
+
+projects/*/node_modules/
+projects/*/src-tauri/target/
+projects/*/.next/
+projects/*/.git/
+.vercel/
+CODEX-HANDOVER.jsonl
