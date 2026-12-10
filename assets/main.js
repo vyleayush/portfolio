@@ -287,12 +287,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filtered.length === 0) {
       const msg = emptyStates[filter] || 'No published projects in this category yet.';
       portfolioGrid.innerHTML = `
-        <div class="col-span-full w-full justify-self-center rounded-[24px] bg-white p-12 sm:p-16 border border-ink/10 text-center max-w-2xl mx-auto flex flex-col items-center justify-center">
-          <h3 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-ink uppercase">COMING SOON</h3>
-          <p class="mt-4 text-sm sm:text-base font-medium text-ink/70">${msg}</p>
-          <a href="#contact" class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-limevolt hover:bg-limevolt-hover text-ink text-xs font-bold">
-            Get in touch →
-          </a>
+        <div class="col-span-full w-full py-20 sm:py-28 text-center flex items-center justify-center">
+          <h3 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-ink uppercase">COMING SOON</h3>
         </div>
       `;
       return;
