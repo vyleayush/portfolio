@@ -21,4 +21,3 @@ CODEX-HANDOVER.jsonl
 .env*
 !.env.example
 
-assets/videos/gengis.mp4
