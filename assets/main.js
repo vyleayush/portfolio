@@ -165,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const projects = Array.isArray(window.__PROJECTS__) ? window.__PROJECTS__ : [];
 
   const emptyStates = {
+    web: 'Coming Soon — New Web & Apps projects are on the way.',
     video: 'Video editing and shoot reels are being prepared for publication. Use the contact form below to request private links to recent work.',
     seo: 'Redacted technical SEO audit case studies are shared on request. Use the contact form below to ask about recent audit work.'
   };
@@ -273,7 +274,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderPortfolio(filter = 'all') {
     if (!portfolioGrid) return;
-    const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+    // Web & Apps temporarily hidden (Coming Soon)
+    const filtered = filter === 'web'
+      ? []
+      : (filter === 'all'
+        ? projects.filter(p => p.category !== 'web')
+        : projects.filter(p => p.category === filter));
     if (portfolioStatus) {
       portfolioStatus.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'project' : 'projects'}.`;
     }
