@@ -40,7 +40,7 @@ window.__PROJECTS__ = [
       "HTML",
       "CSS"
     ],
-    "liveUrl": "https://pis-mun-4-0.vercel.app"
+    "liveUrl": "https://ayush-pis-mun-4.netlify.app"
   },
   {
     "id": 3,
@@ -62,7 +62,7 @@ window.__PROJECTS__ = [
       "HTML",
       "Responsive UI"
     ],
-    "liveUrl": "https://arkham-mun.vercel.app"
+    "liveUrl": "https://ayush-arkham-mun.netlify.app"
   },
   {
     "id": 4,
@@ -84,7 +84,7 @@ window.__PROJECTS__ = [
       "JavaScript",
       "HTML/CSS"
     ],
-    "liveUrl": "https://cinemaze-app.vercel.app"
+    "liveUrl": "https://ayush-cinemaze.netlify.app"
   },
   {
     "id": 5,
@@ -105,7 +105,7 @@ window.__PROJECTS__ = [
       "HTML",
       "CSS"
     ],
-    "liveUrl": "https://code-quest-iota-one.vercel.app"
+    "liveUrl": "https://ayush-code-quest.netlify.app"
   },
   {
     "id": 6,
@@ -127,7 +127,7 @@ window.__PROJECTS__ = [
       "HTML",
       "JavaScript"
     ],
-    "liveUrl": "https://music-app-ui-theta.vercel.app"
+    "liveUrl": "https://ayush-music-app-ui.netlify.app"
   },
   {
     "id": 7,
@@ -149,7 +149,7 @@ window.__PROJECTS__ = [
       "CSS",
       "JavaScript"
     ],
-    "liveUrl": "https://vikas-paramount-school.vercel.app"
+    "liveUrl": "https://ayush-vikas-initiative.netlify.app"
   },
   {
     "id": 8,
@@ -171,46 +171,286 @@ window.__PROJECTS__ = [
       "JavaScript",
       "HTML/CSS"
     ],
-    "liveUrl": "https://social-media-ui-zeta.vercel.app"
+    "liveUrl": "https://ayush-social-app.netlify.app"
   },
   {
     "id": 9,
-    "slug": "playlist-downloader",
-    "category": "tools",
-    "type": "Python Desktop Utility",
-    "role": "Tooling & Packaging",
-    "title": "Playlist Downloader",
+    "slug": "after-surgery",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "After Surgery",
     "cover": "",
-    "accent": "from-[#2A3B31] to-[#17231E]",
-    "desc": "Desktop Python utility for batch downloading permitted media playlists locally.",
+    "accent": "from-[#1F2A24] to-[#2B3A2E]",
+    "desc": "Post-procedure clinic video edit focused on clear pacing and patient-facing storytelling.",
     "highlights": [
-      "Packaged with a PyInstaller spec for standalone desktop execution",
-      "Batch playlist handling script in Python"
+      "Edited for clean narrative flow and visual clarity",
+      "Color-balanced and paced for digital distribution"
     ],
     "stack": [
-      "Python",
-      "PyInstaller"
+      "Video Editing",
+      "Post-Production"
     ],
-    "liveUrl": ""
+    "liveUrl": "assets/videos/after-surgery.mp4"
   },
   {
     "id": 10,
-    "slug": "stock-analyser",
-    "category": "tools",
-    "type": "Data Script",
-    "role": "Data & Analysis",
-    "title": "Stock Market Analyser",
+    "slug": "before-surgery",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Before Surgery",
     "cover": "",
-    "accent": "from-[#34453F] to-[#1F2A24]",
-    "desc": "Personal analysis script for comparing historical price movements and basic trend calculations.",
+    "accent": "from-[#2A3B31] to-[#17231E]",
+    "desc": "Pre-procedure informational video edit structured for clarity and viewer trust.",
     "highlights": [
-      "Repeatable price-movement calculations across tickers",
-      "Structured tabular output for manual comparison"
+      "Structured cut with clean transitions and audio balance",
+      "Delivered in web-ready MP4 format"
     ],
     "stack": [
-      "Python",
-      "Data Analysis"
+      "Video Editing",
+      "Post-Production"
     ],
-    "liveUrl": ""
+    "liveUrl": "assets/videos/before-surgery.mp4"
+  },
+  {
+    "id": 11,
+    "slug": "choosing-clinic",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Choosing Clinic",
+    "cover": "",
+    "accent": "from-[#34453F] to-[#1F2A24]",
+    "desc": "Educational video edit guiding viewers through clinic selection criteria.",
+    "highlights": [
+      "Tightly paced informational cut",
+      "Clean audio and visual continuity"
+    ],
+    "stack": [
+      "Video Editing",
+      "Post-Production"
+    ],
+    "liveUrl": "assets/videos/choosing-clinic.mp4"
+  },
+  {
+    "id": 12,
+    "slug": "dil-ke-andar",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Dil Ke Andar",
+    "cover": "",
+    "accent": "from-[#1B2420] to-[#26332B]",
+    "desc": "Creative short-form film edit with music-driven pacing and visual rhythm.",
+    "highlights": [
+      "Beat-synced cuts and atmospheric color grading",
+      "Narrative pacing tailored for short-form viewing"
+    ],
+    "stack": [
+      "Video Editing",
+      "Color Grading"
+    ],
+    "liveUrl": "assets/videos/dil-ke-andar.mp4"
+  },
+  {
+    "id": 13,
+    "slug": "gengis",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Gengis",
+    "cover": "",
+    "accent": "from-[#2D3A34] to-[#1F2A24]",
+    "desc": "High-energy video edit featuring dynamic cuts and stylized visual pacing.",
+    "highlights": [
+      "Dynamic sequence assembly and sound design",
+      "Exported in high-definition MOV format"
+    ],
+    "stack": [
+      "Video Editing",
+      "Sound Design"
+    ],
+    "liveUrl": "assets/videos/gengis.mp4"
+  },
+  {
+    "id": 14,
+    "slug": "good-bad-revised-part-1",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Good Bad Revised (Part 1)",
+    "cover": "",
+    "accent": "from-[#1F2A24] to-[#283630]",
+    "desc": "Revised cut of Part 1 with refined pacing, tightened transitions, and cleaner flow.",
+    "highlights": [
+      "Restructured timeline for stronger viewer retention",
+      "Polished audio levels and cut timing"
+    ],
+    "stack": [
+      "Video Editing",
+      "Post-Production"
+    ],
+    "liveUrl": "assets/videos/good-bad-revised-part-1.mp4"
+  },
+  {
+    "id": 15,
+    "slug": "kind",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "KIND",
+    "cover": "",
+    "accent": "from-[#2A3B31] to-[#1F2A24]",
+    "desc": "Brand-focused video edit emphasizing clean visuals and concise messaging.",
+    "highlights": [
+      "Minimalist edit with consistent visual tone",
+      "Balanced audio mix and smooth transitions"
+    ],
+    "stack": [
+      "Video Editing",
+      "Post-Production"
+    ],
+    "liveUrl": "assets/videos/kind.mp4"
+  },
+  {
+    "id": 16,
+    "slug": "long-hair-fue",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Long Hair FUE",
+    "cover": "",
+    "accent": "from-[#34453F] to-[#1F2A24]",
+    "desc": "Medical procedure showcase edit highlighting Long Hair FUE technique and results.",
+    "highlights": [
+      "Clear visual sequencing of procedure details",
+      "Clean, accessible pacing for prospective patients"
+    ],
+    "stack": [
+      "Video Editing",
+      "Post-Production"
+    ],
+    "liveUrl": "assets/videos/long-hair-fue.mp4"
+  },
+  {
+    "id": 17,
+    "slug": "preet-hd",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Preet HD",
+    "cover": "",
+    "accent": "from-[#1F2A24] to-[#2B3A2E]",
+    "desc": "High-definition video edit crafted with sharp visual framing and smooth pacing.",
+    "highlights": [
+      "Full HD delivery with balanced color treatment",
+      "Clean cut rhythm and audio sync"
+    ],
+    "stack": [
+      "Video Editing",
+      "Color Grading"
+    ],
+    "liveUrl": "assets/videos/preet-hd.mp4"
+  },
+  {
+    "id": 18,
+    "slug": "ratings",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Ratings",
+    "cover": "",
+    "accent": "from-[#2A3B31] to-[#17231E]",
+    "desc": "Social proof and ratings-focused video edit designed for quick audience engagement.",
+    "highlights": [
+      "Concise, high-retention edit structure",
+      "Clear visual emphasis on key takeaways"
+    ],
+    "stack": [
+      "Video Editing",
+      "Post-Production"
+    ],
+    "liveUrl": "assets/videos/ratings.mp4"
+  },
+  {
+    "id": 19,
+    "slug": "spiti",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Videography & Editing",
+    "title": "SPITI",
+    "cover": "",
+    "accent": "from-[#1B2420] to-[#26332B]",
+    "desc": "Travel film edit capturing landscape scale, movement, and atmosphere in Spiti.",
+    "highlights": [
+      "Scenic montage with cohesive color grading",
+      "Rhythmic pacing matched to ambient sound"
+    ],
+    "stack": [
+      "Videography",
+      "Color Grading"
+    ],
+    "liveUrl": "assets/videos/spiti.mp4"
+  },
+  {
+    "id": 20,
+    "slug": "teaser-1",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Teaser 1",
+    "cover": "",
+    "accent": "from-[#2D3A34] to-[#1F2A24]",
+    "desc": "Short-form teaser cut built to hook viewers quickly and set up the main release.",
+    "highlights": [
+      "Fast-paced opening and punchy sound cues",
+      "Compact runtime optimized for social feeds"
+    ],
+    "stack": [
+      "Video Editing",
+      "Sound Design"
+    ],
+    "liveUrl": "assets/videos/teaser-1.mp4"
+  },
+  {
+    "id": 21,
+    "slug": "timeline-1",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Timeline 1",
+    "cover": "",
+    "accent": "from-[#1F2A24] to-[#283630]",
+    "desc": "Chronological video edit tracking progression across key milestones.",
+    "highlights": [
+      "Structured timeline storytelling with clean transitions",
+      "Consistent visual tone across segments"
+    ],
+    "stack": [
+      "Video Editing",
+      "Post-Production"
+    ],
+    "liveUrl": "assets/videos/timeline-1.mp4"
+  },
+  {
+    "id": 22,
+    "slug": "trailer",
+    "category": "video",
+    "type": "Video & Film",
+    "role": "Video Editing & Production",
+    "title": "Trailer",
+    "cover": "",
+    "accent": "from-[#34453F] to-[#1F2A24]",
+    "desc": "Full trailer edit combining key moments, tension-building pacing, and audio cues.",
+    "highlights": [
+      "Trailer-style narrative arc and momentum",
+      "Delivered in high-definition MOV format"
+    ],
+    "stack": [
+      "Video Editing",
+      "Sound Design"
+    ],
+    "liveUrl": "assets/videos/trailer.mp4"
   }
 ];

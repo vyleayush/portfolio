@@ -9,3 +9,16 @@ projects/*/.next/
 projects/*/.git/
 .vercel/
 CODEX-HANDOVER.jsonl
+.vercel
+
+# Local Netlify folder
+.netlify
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+assets/videos/gengis.mp4

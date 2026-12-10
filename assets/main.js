@@ -54,6 +54,93 @@ document.addEventListener('DOMContentLoaded', () => {
   const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   let prefersReducedMotion = Boolean(motionQuery && motionQuery.matches);
 
+  // =========================================================
+  // WEBSITE LOADER ANIMATION (voldogfood-style reveal)
+  // =========================================================
+  const siteLoader = document.getElementById('site-loader');
+  const loaderCard = document.getElementById('loader-card');
+  const loaderText = document.getElementById('loader-text');
+  const heroCardEl = document.getElementById('hero-card');
+
+  if (siteLoader) {
+    if (prefersReducedMotion || !hasGsap || !loaderCard || !loaderText || !heroCardEl) {
+      siteLoader.style.display = 'none';
+    } else {
+      document.body.style.overflow = 'hidden';
+      const heroRect = heroCardEl.getBoundingClientRect();
+      const targetRadius = window.innerWidth >= 640 ? '38px' : '28px';
+      const doodlePaths = siteLoader.querySelectorAll('.loader-doodle-path');
+      const doodles = siteLoader.querySelectorAll('.loader-doodle');
+      const loaderWave = document.getElementById('loader-wave');
+
+      if (loaderWave) {
+        window.gsap.to(loaderWave, {
+          xPercent: -50,
+          duration: 3.2,
+          repeat: -1,
+          ease: 'none'
+        });
+      }
+
+      doodlePaths.forEach((path) => {
+        if (typeof path.getTotalLength === 'function') {
+          const len = path.getTotalLength();
+          window.gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        }
+      });
+
+      const loaderTl = window.gsap.timeline({
+        onComplete: () => {
+          siteLoader.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      loaderTl
+        .fromTo(
+          loaderCard,
+          { scale: 0.78, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.1, ease: 'power2.out' }
+        )
+        .to(doodlePaths, {
+          strokeDashoffset: 0,
+          duration: 0.9,
+          stagger: 0.08,
+          ease: 'power2.out'
+        }, '-=0.75')
+        .fromTo(
+          loaderText,
+          { y: '115%', opacity: 0 },
+          { y: '0%', opacity: 1, duration: 0.65, ease: 'power3.out' },
+          '-=0.35'
+        )
+        .to(loaderText, {
+          y: '115%',
+          duration: 0.65,
+          delay: 0.45,
+          ease: 'power2.inOut'
+        })
+        .to(doodles, {
+          opacity: 0,
+          scale: 0.9,
+          duration: 0.45,
+          ease: 'power2.in'
+        }, '-=0.45')
+        .to(loaderCard, {
+          width: heroRect.width,
+          height: heroRect.height,
+          borderRadius: targetRadius,
+          duration: 1.15,
+          ease: 'power3.inOut'
+        }, '-=0.1')
+        .to(siteLoader, {
+          opacity: 0,
+          duration: 0.55,
+          ease: 'power2.out'
+        });
+    }
+  }
+
   if (motionQuery && typeof motionQuery.addEventListener === 'function') {
     motionQuery.addEventListener('change', (e) => {
       prefersReducedMotion = e.matches;
@@ -85,6 +172,80 @@ document.addEventListener('DOMContentLoaded', () => {
   const portfolioGrid = document.getElementById('portfolio-grid');
   const portfolioStatus = document.getElementById('portfolio-status');
 
+  function getDriveFileId(url) {
+    if (!url) return null;
+    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    return match ? match[1] : null;
+  }
+
+  function openFullscreenVideo(title, videoSrc, isLocal) {
+    let modal = document.getElementById('video-fullscreen-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'video-fullscreen-modal';
+      modal.className = 'fixed inset-0 z-[120] bg-black/95 flex flex-col items-center justify-center p-4 sm:p-8';
+      modal.innerHTML = `
+        <div class="w-full max-w-6xl flex items-center justify-between mb-3 text-white">
+          <h3 id="video-modal-title" class="text-base sm:text-lg font-bold truncate pr-4"></h3>
+          <button type="button" id="video-modal-close" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">
+            Close ✕
+          </button>
+        </div>
+        <div id="video-modal-stage" class="w-full max-w-6xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex items-center justify-center">
+          <video id="video-modal-player" class="hidden w-full h-full object-contain" controls playsinline></video>
+          <iframe id="video-modal-iframe" class="hidden w-full h-full" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const closeModal = () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+        modal.classList.add('hidden');
+        const player = document.getElementById('video-modal-player');
+        if (player) {
+          player.pause();
+          player.removeAttribute('src');
+          player.load();
+        }
+        const iframe = document.getElementById('video-modal-iframe');
+        if (iframe) iframe.src = '';
+      };
+
+      document.getElementById('video-modal-close').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+    }
+
+    document.getElementById('video-modal-title').textContent = title || 'Video Player';
+    const player = document.getElementById('video-modal-player');
+    const iframe = document.getElementById('video-modal-iframe');
+
+    if (isLocal) {
+      iframe.classList.add('hidden');
+      iframe.src = '';
+      player.classList.remove('hidden');
+      player.src = videoSrc;
+      player.play().catch(() => {});
+    } else {
+      player.classList.add('hidden');
+      player.pause();
+      iframe.classList.remove('hidden');
+      iframe.src = videoSrc;
+    }
+
+    modal.classList.remove('hidden');
+
+    if (modal.requestFullscreen) {
+      modal.requestFullscreen().catch(() => {});
+    }
+  }
+
   function bindCardClickHandlers() {
     document.querySelectorAll('.portfolio-card').forEach(card => {
       card.addEventListener('click', (e) => {
@@ -92,7 +253,20 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const id = Number(card.getAttribute('data-id'));
         const project = projects.find(p => p.id === id);
-        if (project) openProjectPage(project);
+        if (!project) return;
+        if (project.category === 'video' && project.liveUrl) {
+          const isLocal = project.liveUrl.endsWith('.mp4');
+          const driveId = !isLocal ? getDriveFileId(project.liveUrl) : null;
+          if (isLocal) {
+            openFullscreenVideo(project.title, project.liveUrl, true);
+          } else if (driveId) {
+            openFullscreenVideo(project.title, `https://drive.google.com/file/d/${driveId}/preview`, false);
+          } else {
+            openProjectPage(project);
+          }
+        } else {
+          openProjectPage(project);
+        }
       });
     });
   }
@@ -117,11 +291,32 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    portfolioGrid.innerHTML = filtered.map((item) => `
-      <a href="work/${item.slug}/index.html" data-id="${item.id}" data-slug="${item.slug}" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
-        ${item.cover ? `
+    portfolioGrid.innerHTML = filtered.map((item) => {
+      const isLocalVideo = item.category === 'video' && item.liveUrl && item.liveUrl.endsWith('.mp4');
+      const driveId = item.category === 'video' && !isLocalVideo ? getDriveFileId(item.liveUrl) : null;
+      const thumbSrc = item.cover || (driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000` : '');
+      const isVideoPlayer = isLocalVideo || (item.category === 'video' && driveId);
+      return `
+      <a href="${isVideoPlayer ? item.liveUrl : `work/${item.slug}/index.html`}" data-id="${item.id}" data-slug="${item.slug}" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+        ${isLocalVideo ? `
           <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
-            <img src="${item.cover}" alt="${item.title} interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            <video src="${item.liveUrl}#t=0.5" preload="metadata" muted playsinline class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"></video>
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+              <span class="w-14 h-14 rounded-full bg-limevolt text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+          </div>
+        ` : thumbSrc ? `
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
+            <img src="${thumbSrc}" alt="${item.title} preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" />
+            ${isVideoPlayer ? `
+              <div class="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-limevolt text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </div>
+            ` : ''}
           </div>
         ` : `
           <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br ${item.accent} p-6 flex flex-col justify-between text-white">
@@ -138,18 +333,19 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
             <span class="text-xs font-bold text-ink/70">${item.stack.slice(0, 2).join(' · ')}</span>
             <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
-              View Details →
+              ${isVideoPlayer ? 'Play Fullscreen ▶' : 'View Details →'}
             </span>
           </div>
         </div>
       </a>
-    `).join('');
+    `;
+    }).join('');
 
     bindCardClickHandlers();
   }
 
-  // Initial static cards are already rendered in HTML; bind handlers without rewriting DOM
-  bindCardClickHandlers();
+  // Render default active category on load
+  renderPortfolio('web');
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -215,6 +411,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (hasScrollTrigger) {
         lenis.on('scroll', ScrollTrigger.update);
       }
+      // Heavy resistance on the first 1-2 scrolls from the landing page, then normal smooth scroll
+      lenis.on('scroll', ({ scroll }) => {
+        const inHeroZone = scroll < window.innerHeight * 1.1;
+        lenis.options.wheelMultiplier = inHeroZone ? 0.55 : 0.95;
+        lenis.options.duration = inHeroZone ? 1.95 : 1.25;
+      });
       if (hasGsap) {
         gsap.ticker.add((time) => {
           if (lenis) lenis.raf(time * 1000);
@@ -284,17 +486,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!hasScrollTrigger) return;
       ScrollTrigger.defaults({ fastScrollEnd: true });
 
-      // A. Hero scroll-linked scale-down + layered parallax
+      // A. Hero scroll-linked heavy pin + scale-down + layered parallax
       gsap.to('#hero-card', {
         scale: 0.80,
         borderRadius: '54px',
         y: -36,
-        ease: 'none',
+        ease: 'power2.inOut',
         scrollTrigger: {
           trigger: '#hero-wrapper',
           start: 'top top',
-          end: 'bottom+=25% top',
-          scrub: 1.25
+          end: '+=85%',
+          pin: true,
+          pinSpacing: true,
+          scrub: 2.4
         }
       });
 
@@ -304,8 +508,8 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollTrigger: {
           trigger: '#hero-wrapper',
           start: 'top top',
-          end: 'bottom top',
-          scrub: true
+          end: '+=85%',
+          scrub: 2.4
         }
       });
 
@@ -315,8 +519,8 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollTrigger: {
           trigger: '#hero-wrapper',
           start: 'top top',
-          end: 'bottom top',
-          scrub: true
+          end: '+=85%',
+          scrub: 2.4
         }
       });
 
@@ -328,8 +532,8 @@ document.addEventListener('DOMContentLoaded', () => {
           scrollTrigger: {
             trigger: '#hero-wrapper',
             start: 'top top',
-            end: 'bottom top',
-            scrub: true
+            end: '+=85%',
+            scrub: 2.4
           }
         });
       }
@@ -363,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
               trigger: el,
               start: 'top 95%',
               end: 'top 35%',
-              scrub: 1.1
+              scrub: selector === '#work' ? 1.8 : 1.1
             }
           }
         );
@@ -446,13 +650,11 @@ document.addEventListener('DOMContentLoaded', () => {
           interval: 0.08,
           batchMax: 3,
           start: 'top 88%',
+          once: true,
           onEnter: (batch) => gsap.fromTo(batch,
             { y: 34, opacity: 0, scale: 0.96 },
             { y: 0, opacity: 1, scale: 1, duration: 0.9, stagger: 0.08, ease: 'power4.out', overwrite: true, clearProps: 'transform,opacity' }
-          ),
-          onLeaveBack: (batch) => gsap.to(batch, {
-            y: 20, opacity: 0.3, scale: 0.97, duration: 0.4, ease: 'power2.in', overwrite: true
-          })
+          )
         });
       });
     });
@@ -460,8 +662,30 @@ document.addEventListener('DOMContentLoaded', () => {
   initMotionArchitecture();
 
   /* -------------------------------------------------------
-     4. HERO ROLE SWITCHER PILL (Web / Film / SEO)
+     4. HERO ROLE SWITCHER PILL (Web / Film / SEO) & DARK MODE
   -------------------------------------------------------- */
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const themeIconMoon = document.getElementById('theme-icon-moon');
+  const themeIconSun = document.getElementById('theme-icon-sun');
+
+  function applyTheme(isDark) {
+    document.documentElement.classList.toggle('dark', isDark);
+    if (themeToggleBtn) themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    if (themeIconMoon) themeIconMoon.classList.toggle('hidden', isDark);
+    if (themeIconSun) themeIconSun.classList.toggle('hidden', !isDark);
+  }
+
+  const savedTheme = localStorage.getItem('portfolio_theme');
+  applyTheme(savedTheme === 'dark');
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      applyTheme(nextDark);
+      localStorage.setItem('portfolio_theme', nextDark ? 'dark' : 'light');
+    });
+  }
+
   const modeConfigs = {
     web: {
       wordmark: 'AYUSH',
@@ -475,14 +699,14 @@ document.addEventListener('DOMContentLoaded', () => {
       intro: 'Video shoots, editing, color grading, and sound design for brands and creators.',
       cta: 'See Video & Editing Services',
       href: '#services',
-      gradient: 'from-[#5B6E68] via-[#465953] to-[#34453F]'
+      gradient: 'from-[#4A252B] via-[#351B20] to-[#1F1013]'
     },
     seo: {
       wordmark: 'GROWTH',
       intro: 'Technical audits, speed improvements, schema, and clean site structure.',
       cta: 'See Technical SEO Services',
       href: '#services',
-      gradient: 'from-[#63785B] via-[#4E6346] to-[#3B4D35]'
+      gradient: 'from-[#1E4D5C] via-[#173B47] to-[#0F2730]'
     }
   };
 
@@ -492,11 +716,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroCtaLabel = document.getElementById('hero-cta-label');
   const allGradients = [
     'from-[#788B66]', 'via-[#687B57]', 'to-[#46573B]',
-    'from-[#5B6E68]', 'via-[#465953]', 'to-[#34453F]',
-    'from-[#63785B]', 'via-[#4E6346]', 'to-[#3B4D35]'
+    'from-[#4A252B]', 'via-[#351B20]', 'to-[#1F1013]',
+    'from-[#1E4D5C]', 'via-[#173B47]', 'to-[#0F2730]'
   ];
 
-  function applyHeroMode(cfg) {
+  function applyHeroMode(cfg, mode) {
+    if (mode) {
+      document.documentElement.setAttribute('data-discipline', mode);
+    }
     if (heroBigText) heroBigText.textContent = cfg.wordmark;
     if (heroIntroLine) heroIntroLine.textContent = cfg.intro;
     if (heroCtaLabel) heroCtaLabel.textContent = cfg.cta;
@@ -506,6 +733,8 @@ document.addEventListener('DOMContentLoaded', () => {
       heroCard.classList.add(...cfg.gradient.split(' '));
     }
   }
+
+  document.documentElement.setAttribute('data-discipline', 'web');
 
   document.querySelectorAll('.mode-pill').forEach(pill => {
     pill.addEventListener('click', () => {
@@ -529,12 +758,12 @@ document.addEventListener('DOMContentLoaded', () => {
           opacity: 0,
           duration: 0.16,
           onComplete: () => {
-            applyHeroMode(cfg);
+            applyHeroMode(cfg, mode);
             gsap.fromTo(heroBigText, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out' });
           }
         });
       } else {
-        applyHeroMode(cfg);
+        applyHeroMode(cfg, mode);
       }
     });
   });
@@ -648,7 +877,9 @@ document.addEventListener('DOMContentLoaded', () => {
         checkboxes: rec.checkboxes
       };
 
-      matchResult.classList.remove('hidden');
+      matchResult.classList.remove('hidden', 'match-result-animate');
+      void matchResult.offsetWidth;
+      matchResult.classList.add('match-result-animate');
       if (hasGsap && !prefersReducedMotion) {
         gsap.fromTo(matchResult, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out' });
       }
@@ -658,14 +889,121 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (matchResetBtn) {
     matchResetBtn.addEventListener('click', () => {
-      document.getElementById('match-service').selectedIndex = 0;
-      document.getElementById('match-timeline').selectedIndex = 0;
-      document.getElementById('match-goal').selectedIndex = 0;
+      ['match-service', 'match-timeline', 'match-goal'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.selectedIndex = 0;
+          el.dispatchEvent(new Event('change'));
+        }
+      });
       matchResult.classList.add('hidden');
       lastMatcherSelection = null;
       if (hasScrollTrigger) ScrollTrigger.refresh();
     });
   }
+
+  // Custom animated dropdowns for Scope Matcher
+  (function initCustomSelects() {
+    const selectIds = ['match-service', 'match-timeline', 'match-goal'];
+    const instances = [];
+
+    function closeAll(except) {
+      instances.forEach(({ wrapper, trigger }) => {
+        if (wrapper !== except) {
+          wrapper.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    selectIds.forEach((id) => {
+      const select = document.getElementById(id);
+      if (!select) return;
+
+      select.classList.add('sr-only');
+      select.setAttribute('tabindex', '-1');
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'custom-select';
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'custom-select-trigger';
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'truncate';
+      labelSpan.textContent = select.options[select.selectedIndex]?.text || '';
+
+      const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      chevron.setAttribute('class', 'custom-select-chevron');
+      chevron.setAttribute('fill', 'none');
+      chevron.setAttribute('stroke', 'currentColor');
+      chevron.setAttribute('stroke-width', '2.5');
+      chevron.setAttribute('viewBox', '0 0 24 24');
+      chevron.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('stroke-linejoin', 'round');
+      path.setAttribute('d', 'm6 9 6 6 6-6');
+      chevron.appendChild(path);
+
+      trigger.appendChild(labelSpan);
+      trigger.appendChild(chevron);
+
+      const menu = document.createElement('div');
+      menu.className = 'custom-select-menu';
+      menu.setAttribute('role', 'listbox');
+
+      const optionButtons = Array.from(select.options).map((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'custom-select-option' + (idx === select.selectedIndex ? ' is-selected' : '');
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', idx === select.selectedIndex ? 'true' : 'false');
+        btn.textContent = opt.text;
+
+        btn.addEventListener('click', () => {
+          select.selectedIndex = idx;
+          select.dispatchEvent(new Event('change'));
+          closeAll();
+          trigger.focus();
+        });
+
+        menu.appendChild(btn);
+        return btn;
+      });
+
+      select.addEventListener('change', () => {
+        const idx = select.selectedIndex;
+        labelSpan.textContent = select.options[idx]?.text || '';
+        optionButtons.forEach((btn, i) => {
+          const selected = i === idx;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+      });
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !wrapper.classList.contains('is-open');
+        closeAll(wrapper);
+        wrapper.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+
+      wrapper.appendChild(trigger);
+      wrapper.appendChild(menu);
+      select.parentNode.insertBefore(wrapper, select.nextSibling);
+      instances.push({ wrapper, trigger });
+    });
+
+    document.addEventListener('click', () => closeAll());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+    });
+  })();
 
   if (matchBookBtn) {
     matchBookBtn.addEventListener('click', (e) => {

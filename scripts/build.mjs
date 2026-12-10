@@ -28,7 +28,35 @@ fs.writeFileSync(
 );
 
 // 3. Render static HTML portfolio cards inside index.html
-const cardsHtml = projects.map((item) => `
+const cardsHtml = projects.map((item) => {
+  if (item.category === 'video' && item.liveUrl) {
+    const driveIdMatch = item.liveUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    const thumbUrl = driveIdMatch ? `https://drive.google.com/thumbnail?id=${driveIdMatch[1]}&sz=w800` : '';
+    return `
+        <div data-id="${item.id}" data-slug="${escapeHtml(item.slug)}" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            ${thumbUrl ? `<img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)} video thumbnail" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />` : ''}
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\\'${escapeHtml(item.liveUrl)}\\' title=\\'${escapeHtml(item.title)}\\' class=\\'w-full h-full border-0\\' allow=\\'autoplay; fullscreen\\' allowfullscreen></iframe>'" aria-label="Play ${escapeHtml(item.title)}" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">${escapeHtml(item.role)} · ${escapeHtml(item.type)}</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">${escapeHtml(item.title)}</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">${escapeHtml(item.stack.slice(0, 2).join(' · '))}</span>
+              <a href="work/${escapeHtml(item.slug)}/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>`;
+  }
+  return `
         <a href="work/${escapeHtml(item.slug)}/index.html" data-id="${item.id}" data-slug="${escapeHtml(item.slug)}" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
           ${item.cover ? `
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-sage-deep">
@@ -53,7 +81,8 @@ const cardsHtml = projects.map((item) => `
               </span>
             </div>
           </div>
-        </a>`).join('\n');
+        </a>`;
+}).join('\n');
 
 const indexPath = path.join(root, 'index.html');
 let indexHtml = fs.readFileSync(indexPath, 'utf8');

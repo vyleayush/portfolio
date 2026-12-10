@@ -47,6 +47,52 @@
   </script>
 </head>
 <body class="bg-canvas text-ink selection:bg-limevolt selection:text-ink">
+  <!-- Website Loader (voldogfood-style reveal + doodles) -->
+  <div id="site-loader" aria-hidden="true" class="fixed inset-0 z-[100] bg-canvas flex items-center justify-center pointer-events-auto overflow-hidden">
+    <div id="loader-stage" class="relative flex items-center justify-center">
+      <!-- Top-Left Hand-Drawn Doodle -->
+      <svg class="loader-doodle pointer-events-none absolute -top-12 -left-12 sm:-top-16 sm:-left-16 w-16 h-16 sm:w-20 sm:h-20 text-sage-deep/70" viewBox="0 0 80 80" fill="none">
+        <path class="loader-doodle-path" d="M16 56C18 36 32 22 52 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="loader-doodle-path" d="M28 62C36 46 48 36 64 32" stroke="#DDF247" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Bottom-Right Hand-Drawn Doodle -->
+      <svg class="loader-doodle pointer-events-none absolute -bottom-12 -right-12 sm:-bottom-16 sm:-right-16 w-16 h-16 sm:w-20 sm:h-20 text-sage-deep/70" viewBox="0 0 80 80" fill="none">
+        <path class="loader-doodle-path" d="M64 24C62 44 48 58 28 62" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="loader-doodle-path" d="M52 18C44 34 32 44 16 48" stroke="#DDF247" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Top-Right Sparkle Doodle -->
+      <svg class="loader-doodle pointer-events-none absolute -top-10 -right-8 sm:-top-12 sm:-right-12 w-10 h-10 sm:w-12 sm:h-12 text-sage-deep/60" viewBox="0 0 48 48" fill="none">
+        <path class="loader-doodle-path" d="M24 6V42M6 24H42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <circle class="loader-doodle-path" cx="24" cy="24" r="4" fill="#DDF247"/>
+      </svg>
+
+      <!-- Bottom-Left Loop Doodle -->
+      <svg class="loader-doodle pointer-events-none absolute -bottom-10 -left-8 sm:-bottom-12 sm:-left-12 w-12 h-12 sm:w-14 sm:h-14 text-sage-deep/60" viewBox="0 0 56 56" fill="none">
+        <path class="loader-doodle-path" d="M10 34C14 18 32 14 40 26C46 36 32 48 22 40" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Creative Loader Card -->
+      <div id="loader-card" class="relative w-[260px] sm:w-[400px] h-[104px] sm:h-[144px] rounded-[22px] sm:rounded-[28px] bg-gradient-to-b from-[#788B66] via-[#687B57] to-[#46573B] flex items-center justify-center overflow-hidden shadow-2xl border border-white/20">
+        <!-- Subtle inner radial glow -->
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.18)_0%,rgba(0,0,0,0.12)_100%)]"></div>
+        <!-- Flowing Subtle Wave -->
+        <svg id="loader-wave" class="pointer-events-none absolute -bottom-2 left-0 w-[200%] h-12 sm:h-16 text-white/15" viewBox="0 0 800 64" preserveAspectRatio="none" fill="none">
+          <path d="M0 32 Q 100 8, 200 32 T 400 32 T 600 32 T 800 32 L 800 64 L 0 64 Z" fill="currentColor"/>
+          <path d="M0 38 Q 100 18, 200 38 T 400 38 T 600 38 T 800 38" stroke="#DDF247" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+        </svg>
+        <!-- Small Limevolt Accent Dot -->
+        <span class="pointer-events-none absolute top-3.5 right-4 w-2 h-2 rounded-full bg-limevolt/90"></span>
+        <div class="relative z-10 overflow-hidden px-4">
+          <div id="loader-text" class="text-white font-bold text-2xl sm:text-4xl tracking-tight uppercase select-none opacity-0 whitespace-nowrap">
+            AYUSH TIWARI
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-limevolt focus:text-ink focus:font-bold focus:text-sm focus:shadow-lg">
     Skip to content
   </a>
@@ -87,6 +133,15 @@
 
       <!-- Right Action Controls -->
       <div class="flex items-center gap-3 justify-self-end">
+        <button id="theme-toggle-btn" type="button" class="w-11 h-11 rounded-full bg-white/90 hover:bg-white text-ink border border-ink/10 flex items-center justify-center transition-all duration-300 shadow-sm" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+        </button>
         <button id="open-estimator-btn" type="button" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-limevolt hover:bg-limevolt-hover text-ink font-bold text-xs tracking-wider uppercase transition-all duration-300 shadow-sm">
           <span>Start a Project</span>
         </button>
@@ -220,6 +275,8 @@
           </div>
         </div>
       </div>
+
+
     </section>
 
     <!-- =======================================================
@@ -236,11 +293,8 @@
 
         <!-- Category Filter Pills -->
         <div id="work-filters" class="flex flex-wrap items-center justify-center gap-1.5 bg-white p-1.5 rounded-3xl sm:rounded-full shadow-sm border border-ink/10" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-4 py-2.5 min-h-[44px] rounded-full bg-ink text-white text-xs font-bold transition-all">All (10)</button>
-          <button type="button" data-filter="web" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">Web &amp; Apps (8)</button>
-          <button type="button" data-filter="video" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">Video &amp; Film (0)</button>
-          <button type="button" data-filter="seo" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">SEO (0)</button>
-          <button type="button" data-filter="tools" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">Tools (2)</button>
+          <button type="button" data-filter="web" aria-pressed="true" class="filter-btn active px-4 py-2.5 min-h-[44px] rounded-full bg-ink text-white text-xs font-bold transition-all">Web &amp; Apps (8)</button>
+          <button type="button" data-filter="video" aria-pressed="false" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-ink/75 hover:text-ink text-xs font-bold transition-all">Video &amp; Films (14)</button>
         </div>
       </div>
 
@@ -418,90 +472,331 @@
           </div>
         </a>
 
-        <a href="work/playlist-downloader/index.html" data-id="9" data-slug="playlist-downloader" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
-          
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#2A3B31] to-[#17231E] p-6 flex flex-col justify-between text-white">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-white/75">Python Desktop Utility</span>
-              <p class="text-sm text-white/90 max-w-xs">Desktop Python utility for batch downloading permitted media playlists locally.</p>
-            </div>
-          
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-semibold text-ink/70 mb-1">Tooling &amp; Packaging · Python Desktop Utility</div>
-              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Playlist Downloader</h3>
-              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Desktop Python utility for batch downloading permitted media playlists locally.</p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
-              <span class="text-xs font-bold text-ink/70">Python · PyInstaller</span>
-              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
-                View Details →
+        <div data-id="9" data-slug="after-surgery" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/after-surgery.mp4\' title=\'After Surgery\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play After Surgery" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">After Surgery</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/after-surgery/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
             </div>
           </div>
-        </a>
+        </div>
 
-        <a href="work/stock-analyser/index.html" data-id="10" data-slug="stock-analyser" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
-          
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#34453F] to-[#1F2A24] p-6 flex flex-col justify-between text-white">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-white/75">Data Script</span>
-              <p class="text-sm text-white/90 max-w-xs">Personal analysis script for comparing historical price movements and basic trend calculations.</p>
-            </div>
-          
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-semibold text-ink/70 mb-1">Data &amp; Analysis · Data Script</div>
-              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Stock Market Analyser</h3>
-              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Personal analysis script for comparing historical price movements and basic trend calculations.</p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
-              <span class="text-xs font-bold text-ink/70">Python · Data Analysis</span>
-              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
-                View Details →
+        <div data-id="10" data-slug="before-surgery" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/before-surgery.mp4\' title=\'Before Surgery\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Before Surgery" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Before Surgery</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/before-surgery/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
             </div>
           </div>
-        </a>
+        </div>
 
-        <a href="work/vitals/index.html" data-id="11" data-slug="vitals" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
-          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#09090B]">
-            <img src="images/projects/vitals.png" alt="Vitals System Monitor interface preview" width="960" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-semibold text-ink/70 mb-1">Desktop Utility · Rust &amp; Tauri 2</div>
-              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">Vitals System Monitor</h3>
-              <p class="mt-2 text-sm text-ink/75 line-clamp-2">Native Windows hardware monitor, process explorer, parallel disk analyser, and performance profiler with Apple Liquid Glass UI.</p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
-              <span class="text-xs font-bold text-ink/70">Rust · Tauri 2 · React</span>
-              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
-                View Details →
+        <div data-id="11" data-slug="choosing-clinic" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/choosing-clinic.mp4\' title=\'Choosing Clinic\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Choosing Clinic" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Choosing Clinic</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/choosing-clinic/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
             </div>
           </div>
-        </a>
+        </div>
 
-        <a href="work/resume-studio/index.html" data-id="12" data-slug="resume-studio" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
-          <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#1C1D21] to-[#0E0F12] p-6 flex flex-col justify-between text-white">
-            <span class="text-[11px] font-mono uppercase tracking-widest text-white/75">Document &amp; AI Studio</span>
-            <p class="text-sm text-white/90 max-w-xs">Transparent ATS structural scoring, job description matching, and selectable-text PDF/DOCX resume studio.</p>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-semibold text-ink/70 mb-1">Web App · Full-Stack</div>
-              <h3 class="text-xl font-bold text-ink tracking-tight group-hover:text-sage-dark transition-colors">FolioStudio — Resume Studio</h3>
-              <p class="mt-2 text-sm text-ink/75 line-clamp-2">AI-assisted resume creator, deterministic ATS scorer, and before/after diff enhancer with genuine PDF &amp; DOCX export.</p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between">
-              <span class="text-xs font-bold text-ink/70">Next.js · FastAPI · TypeScript</span>
-              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">
-                View Details →
+        <div data-id="12" data-slug="dil-ke-andar" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/dil-ke-andar.mp4\' title=\'Dil Ke Andar\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Dil Ke Andar" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Dil Ke Andar</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Color Grading</span>
+              <a href="work/dil-ke-andar/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
             </div>
           </div>
-        </a>
+        </div>
+
+        <div data-id="13" data-slug="gengis" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/gengis.mp4\' title=\'Gengis\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Gengis" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Gengis</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Sound Design</span>
+              <a href="work/gengis/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="14" data-slug="good-bad-revised-part-1" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/good-bad-revised-part-1.mp4\' title=\'Good Bad Revised (Part 1)\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Good Bad Revised (Part 1)" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Good Bad Revised (Part 1)</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/good-bad-revised-part-1/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="15" data-slug="kind" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/kind.mp4\' title=\'KIND\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play KIND" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">KIND</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/kind/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="16" data-slug="long-hair-fue" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/long-hair-fue.mp4\' title=\'Long Hair FUE\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Long Hair FUE" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Long Hair FUE</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/long-hair-fue/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="17" data-slug="preet-hd" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/preet-hd.mp4\' title=\'Preet HD\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Preet HD" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Preet HD</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Color Grading</span>
+              <a href="work/preet-hd/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="18" data-slug="ratings" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/ratings.mp4\' title=\'Ratings\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Ratings" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Ratings</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/ratings/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="19" data-slug="spiti" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/spiti.mp4\' title=\'SPITI\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play SPITI" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Videography &amp; Editing · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">SPITI</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Videography · Color Grading</span>
+              <a href="work/spiti/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="20" data-slug="teaser-1" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/teaser-1.mp4\' title=\'Teaser 1\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Teaser 1" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Teaser 1</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Sound Design</span>
+              <a href="work/teaser-1/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="21" data-slug="timeline-1" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/timeline-1.mp4\' title=\'Timeline 1\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Timeline 1" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Timeline 1</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Post-Production</span>
+              <a href="work/timeline-1/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-id="22" data-slug="trailer" class="portfolio-card group bg-white rounded-[24px] overflow-hidden border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-ink">
+            
+            <button type="button" onclick="this.parentElement.innerHTML='<iframe src=\'assets/videos/trailer.mp4\' title=\'Trailer\' class=\'w-full h-full border-0\' allow=\'autoplay; fullscreen\' allowfullscreen></iframe>'" aria-label="Play Trailer" class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/45 transition-colors cursor-pointer">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-ink/70 mb-1">Video Editing &amp; Production · Video &amp; Film</div>
+              <h3 class="text-lg font-bold text-ink tracking-tight">Trailer</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-ink/70">Video Editing · Sound Design</span>
+              <a href="work/trailer/index.html" class="inline-flex items-center gap-1 text-xs font-bold text-ink hover:translate-x-1 transition-transform">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
         <!-- STATIC_PORTFOLIO_END -->
       </div>
+
+
     </section>
 
     <!-- =======================================================
@@ -596,6 +891,79 @@
           </div>
         </article>
       </div>
+
+      <!-- Compact Doodled Human Storyboard: Plan -> Build -> Ship -->
+      <div class="mt-6 flex justify-center px-2" aria-hidden="true">
+        <div class="inline-flex flex-wrap md:flex-nowrap items-center justify-center gap-3 sm:gap-5 bg-white/80 border border-ink/10 rounded-2xl md:rounded-full px-5 py-2.5 shadow-sm">
+          <!-- Scene 1: Human Planning / Sketching -->
+          <div class="doodle-scene doodle-scene-1 flex items-center gap-2">
+            <svg class="w-10 h-10 text-ink overflow-visible shrink-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <g class="doodle-idea">
+                <circle cx="76" cy="22" r="7" fill="#D9F034" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M76 11v-3M86 15l2-2M66 15l-2-2M87 24h3" stroke="#181C19" stroke-width="2.5"/>
+              </g>
+              <circle cx="38" cy="28" r="10"/>
+              <path d="M35 27h1M42 27h1M36 32c2 1.5 4 1.5 6 0"/>
+              <path d="M38 38c-6 4-9 14-8 26"/>
+              <path d="M38 38c6 4 9 14 8 26"/>
+              <path class="doodle-pencil-arm" d="M31 46c-5 4-6 9-1 13l14-4"/>
+              <rect x="46" y="48" width="18" height="22" rx="3" fill="#FFFFFF" stroke="currentColor"/>
+              <path d="M50 54h10M50 59h8M50 64h6" stroke-width="2.2"/>
+              <path d="M32 64l-4 18M44 64l4 18"/>
+            </svg>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink/75 whitespace-nowrap">Plan</span>
+          </div>
+
+          <!-- Arrow 1 -->
+          <svg class="hidden sm:block w-8 h-4 text-ink/35 shrink-0" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="doodle-arrow-path" d="M2 8h32" stroke-dasharray="4 4"/>
+            <path d="M30 3l5 5-5 5"/>
+          </svg>
+
+          <!-- Scene 2: Human Working on Computer -->
+          <div class="doodle-scene doodle-scene-2 flex items-center gap-2">
+            <svg class="w-10 h-10 text-ink overflow-visible shrink-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 74h72"/>
+              <path d="M46 74l5-20h26l-5 20z" fill="#D9F034" stroke="currentColor"/>
+              <path class="doodle-screen-lines" d="M56 60h12M54 65h10" stroke="#181C19" stroke-width="2.2"/>
+              <circle cx="32" cy="34" r="9.5"/>
+              <path d="M35 33h1M35 37c1.5 1 3 1 4 0"/>
+              <path d="M30 44c-5 5-6 15-4 30"/>
+              <path class="doodle-type-arm" d="M32 48c7 3 12 8 17 16"/>
+              <path d="M26 74l-2 10M34 74l2 10"/>
+              <text x="58" y="34" font-size="11" font-weight="bold" fill="#181C19" stroke="none" class="doodle-code-1">&lt;/&gt;</text>
+              <circle cx="78" cy="40" r="3" fill="#D9F034" stroke="none" class="doodle-code-2"/>
+            </svg>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink/75 whitespace-nowrap">Build</span>
+          </div>
+
+          <!-- Arrow 2 -->
+          <svg class="hidden sm:block w-8 h-4 text-ink/35 shrink-0" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="doodle-arrow-path" d="M2 8h32" stroke-dasharray="4 4"/>
+            <path d="M30 3l5 5-5 5"/>
+          </svg>
+
+          <!-- Scene 3: Human Celebrating Success -->
+          <div class="doodle-scene doodle-scene-3 flex items-center gap-2">
+            <svg class="w-10 h-10 text-ink overflow-visible shrink-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <g class="doodle-confetti">
+                <circle cx="20" cy="24" r="3.5" fill="#D9F034" stroke="currentColor" stroke-width="2"/>
+                <circle cx="80" cy="22" r="4" fill="#D9F034" stroke="currentColor" stroke-width="2"/>
+                <path d="M26 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#D9F034" stroke="none"/>
+                <path d="M74 36l2 3 3 2-3 2-2 3-2-3-3-2 3-2z" fill="#181C19" stroke="none"/>
+              </g>
+              <g class="doodle-celebrate-body">
+                <circle cx="50" cy="30" r="9.5" fill="#FFFFFF"/>
+                <path d="M47 29h1M53 29h1M46 33c2 2.5 6 2.5 8 0"/>
+                <path d="M50 40l-18-14M50 40l18-14"/>
+                <path d="M50 40v22"/>
+                <path d="M50 62l-11 16M50 62l11 16"/>
+              </g>
+            </svg>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink/75 whitespace-nowrap">Ship</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =======================================================
@@ -628,18 +996,18 @@
           </div>
         </article>
 
-        <article class="how-step-card group bg-sage-deep text-white rounded-[28px] p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+        <article class="how-step-card group bg-white rounded-[28px] p-7 sm:p-8 border border-ink/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3">
               <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-limevolt text-ink font-bold text-sm">02</span>
-              <svg class="w-6 h-6 text-limevolt transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <svg class="w-6 h-6 text-sage-dark transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
-            <h3 class="mt-6 text-2xl font-bold tracking-tight text-white">Build or Edit</h3>
-            <p class="mt-2.5 text-sm sm:text-base text-white/80 leading-relaxed">
+            <h3 class="mt-6 text-2xl font-bold tracking-tight text-ink">Build or Edit</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink/75 leading-relaxed">
               Share live staging previews or rough video cuts early so structure, pacing, and direction stay aligned.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-white/15 text-xs font-bold text-limevolt">
+          <div class="mt-6 pt-4 border-t border-ink/10 text-xs font-bold text-ink/70">
             Deliverable: Staging link or rough cut
           </div>
         </article>
@@ -660,6 +1028,8 @@
           </div>
         </article>
       </div>
+
+
     </section>
 
     <!-- =======================================================
@@ -720,17 +1090,17 @@
       </div>
 
       <!-- Dynamic Recommendation Output Card -->
-      <div id="match-result" role="region" aria-live="polite" aria-labelledby="match-result-title" class="hidden mt-6 bg-sage-deep text-white rounded-3xl p-6 sm:p-8 shadow-xl transition-all duration-300">
+      <div id="match-result" role="region" aria-live="polite" aria-labelledby="match-result-title" class="hidden match-result-animate mt-6 bg-white text-ink border border-ink/10 rounded-3xl p-6 sm:p-8 shadow-xl">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-limevolt text-ink text-xs font-bold uppercase tracking-wider mb-3">Suggested approach</span>
-            <h3 id="match-result-title" class="text-2xl sm:text-3xl font-bold tracking-tight"></h3>
-            <p id="match-result-desc" class="mt-2 text-white/85 text-sm sm:text-base max-w-2xl"></p>
-            <p id="match-result-tradeoff" class="hidden mt-2 text-xs sm:text-sm text-limevolt font-semibold max-w-2xl"></p>
+            <h3 id="match-result-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink"></h3>
+            <p id="match-result-desc" class="mt-2 text-ink/75 text-sm sm:text-base max-w-2xl"></p>
+            <p id="match-result-tradeoff" class="hidden mt-2 text-xs sm:text-sm text-sage-dark font-semibold max-w-2xl"></p>
             <div id="match-result-tags" class="mt-4 flex flex-wrap gap-2"></div>
           </div>
           <div class="shrink-0 flex flex-col sm:flex-row gap-3">
-            <button type="button" id="match-reset-btn" class="px-5 py-3 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm text-center">
+            <button type="button" id="match-reset-btn" class="px-5 py-3 min-h-[44px] rounded-full bg-ink/5 hover:bg-ink/10 text-ink font-bold text-sm text-center">
               Reset
             </button>
             <a href="#contact" id="match-book-btn" class="px-6 py-3.5 min-h-[44px] rounded-full bg-limevolt hover:bg-limevolt-hover text-ink font-bold text-sm text-center">
@@ -739,6 +1109,8 @@
           </div>
         </div>
       </div>
+
+
     </section>
 
     <!-- =======================================================
@@ -787,6 +1159,8 @@
           </p>
         </details>
       </div>
+
+
     </section>
 
     <!-- =======================================================
@@ -879,6 +1253,8 @@
           </div>
         </div>
       </div>
+
+
     </section>
   </main>
 
